@@ -1,9 +1,9 @@
 """Generate a labelled synthetic eval set: assets/eval/invoices/ and assets/eval/receipts/.
 
-    python scripts/make_eval_set.py            # 20 invoices + 20 receipts, seed 7
-    python scripts/make_eval_set.py -n 40 --seed 3
+    python evals/make_eval_set.py            # 20 invoices + 20 receipts, seed 7
+    python evals/make_eval_set.py -n 40 --seed 3
 
-Each PDF has a `.json` label next to it, in the format scripts/eval.py reads. Layouts, date
+Each PDF has a `.json` label next to it, in the format evals/eval.py reads. Layouts, date
 formats, currencies, line-item counts and distractor numbers (PO numbers, phone numbers, page
 counts) vary per document, so the set exercises more than the two hand-made samples. All names
 and amounts are invented. Needs: pip install reportlab
