@@ -202,6 +202,20 @@ Offline tests always run. The end-to-end test builds a synthetic invoice PDF,
 runs the real pipeline, and asserts the invoice number and total come back exact.
 It skips with a clear message when Ollama isn't up.
 
+### Hosted models (OpenRouter)
+
+Ollama is the default. To use OpenRouter instead, for example to run the eval on a machine without a GPU:
+
+```bash
+export IDP_LLM_BACKEND=openrouter OPENROUTER_API_KEY=sk-or-...
+# optional: IDP_CLASSIFY_MODEL / IDP_EXTRACT_MODEL / IDP_TEXT_CLASSIFY_MODEL
+```
+
+Defaults are `qwen/qwen3-vl-8b-instruct` (vision) and `qwen/qwen3-8b` (text). Pick models that support
+structured outputs; requests set `require_parameters`, so an unsupported model fails loudly instead of
+returning unconstrained text. Documents are sent to OpenRouter and its providers, so this breaks the
+"nothing leaves the machine" property of the default setup.
+
 ### Accuracy on public data
 
 `scripts/eval.py` scores the pipeline against labelled documents: exact-match per field
