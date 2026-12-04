@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2024-7644",
+  "invoice_date": "2025-05-06",
+  "due_date": "2025-06-05",
+  "vendor_name": "Tidewater Foods Co",
+  "customer_name": "Alder Holdings",
+  "currency": "GBP",
+  "subtotal": 3261.44,
+  "tax_amount": 163.07,
+  "total_amount": 3424.51
+}

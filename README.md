@@ -215,6 +215,14 @@ review, and how often a correct one was flagged anyway.
 .venv/backend/bin/python scripts/eval.py assets/samples --doc-type invoice --known-type   # 1 sample, ~1 min
 ```
 
+A generated set of synthetic labelled documents (varied layouts, currencies, date formats and
+distractor numbers) lives in `assets/eval/`; rebuild it with `python scripts/make_eval_set.py`.
+
+```bash
+.venv/backend/bin/python scripts/eval.py assets/eval/invoices --doc-type invoice --known-type -n 20
+.venv/backend/bin/python scripts/eval.py assets/eval/receipts --doc-type receipt --known-type -n 20
+```
+
 SROIE maps to `merchant_name`, `transaction_date`, `total_amount`; CORD to
 subtotal, tax, total and item count. Both are receipts; there is no public
 bank-statement set, so those schemas are only measured on your own documents

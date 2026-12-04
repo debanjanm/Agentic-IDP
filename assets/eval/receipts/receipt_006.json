@@ -1,0 +1,11 @@
+{
+  "merchant_name": "Blue Lantern Diner",
+  "transaction_date": "2025-05-30",
+  "transaction_time": "16:54",
+  "currency": "GBP",
+  "subtotal": 7.0,
+  "tax_amount": 0.56,
+  "total_amount": 7.56,
+  "payment_method": "UPI",
+  "items": 1
+}

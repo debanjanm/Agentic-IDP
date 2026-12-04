@@ -1,0 +1,11 @@
+{
+  "merchant_name": "Corner Cafe",
+  "transaction_date": "2024-06-18",
+  "transaction_time": "17:28",
+  "currency": "USD",
+  "subtotal": 48.56,
+  "tax_amount": 3.88,
+  "total_amount": 52.44,
+  "payment_method": "Mastercard",
+  "items": 2
+}

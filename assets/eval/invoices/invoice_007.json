@@ -1,0 +1,11 @@
+{
+  "invoice_number": "SI-2024-1501",
+  "invoice_date": "2024-09-24",
+  "due_date": "2024-11-08",
+  "vendor_name": "Brightpath Training",
+  "customer_name": "Alder Holdings",
+  "currency": "EUR",
+  "subtotal": 3693.42,
+  "tax_amount": 664.82,
+  "total_amount": 4358.24
+}

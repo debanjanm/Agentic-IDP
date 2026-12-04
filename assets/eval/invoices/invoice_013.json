@@ -1,0 +1,11 @@
+{
+  "invoice_number": "SI-2025-9358",
+  "invoice_date": "2025-05-21",
+  "due_date": "2025-07-05",
+  "vendor_name": "Orbit Cloud Services",
+  "customer_name": "Birchwood Clinic",
+  "currency": "GBP",
+  "subtotal": 2831.32,
+  "tax_amount": 283.13,
+  "total_amount": 3114.45
+}

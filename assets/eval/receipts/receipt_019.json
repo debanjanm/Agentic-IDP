@@ -1,0 +1,12 @@
+{
+  "merchant_name": "Blue Lantern Diner",
+  "transaction_date": "2025-04-04",
+  "transaction_time": "09:23",
+  "currency": "INR",
+  "subtotal": 3.55,
+  "tax_amount": 0.0,
+  "total_amount": 3.9,
+  "payment_method": "Cash",
+  "items": 1,
+  "tip_amount": 0.35
+}
