@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2024-0199",
+  "invoice_date": "2024-12-13",
+  "due_date": "2025-01-27",
+  "vendor_name": "Harbor & Pine Logistics",
+  "customer_name": "Cobalt Retail Pvt Ltd",
+  "currency": "EUR",
+  "subtotal": 2897.59,
+  "tax_amount": 144.88,
+  "total_amount": 3042.47
+}

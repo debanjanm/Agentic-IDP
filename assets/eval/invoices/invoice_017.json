@@ -1,0 +1,11 @@
+{
+  "invoice_number": "BL-2023-4919",
+  "invoice_date": "2024-11-07",
+  "due_date": "2024-12-22",
+  "vendor_name": "Granite Peak Tools",
+  "customer_name": "Alder Holdings",
+  "currency": "INR",
+  "subtotal": 5226.57,
+  "tax_amount": 940.78,
+  "total_amount": 6167.35
+}

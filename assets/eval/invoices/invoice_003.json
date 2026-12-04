@@ -1,0 +1,11 @@
+{
+  "invoice_number": "SI-2024-9511",
+  "invoice_date": "2025-04-12",
+  "due_date": "2025-04-26",
+  "vendor_name": "Maple Ridge Hardware",
+  "customer_name": "Cobalt Retail Pvt Ltd",
+  "currency": "GBP",
+  "subtotal": 1735.34,
+  "tax_amount": 173.53,
+  "total_amount": 1908.87
+}

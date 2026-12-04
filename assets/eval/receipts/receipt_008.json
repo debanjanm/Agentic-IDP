@@ -1,0 +1,11 @@
+{
+  "merchant_name": "The Daily Loaf",
+  "transaction_date": "2025-04-13",
+  "transaction_time": "15:14",
+  "currency": "USD",
+  "subtotal": 105.88,
+  "tax_amount": 8.47,
+  "total_amount": 114.35,
+  "payment_method": "UPI",
+  "items": 5
+}

@@ -116,7 +116,7 @@ flowchart LR
 | Use your own schema for one job | POST it as the `schema` form field. |
 | Swap a model | Set `IDP_EXTRACT_MODEL`, `IDP_CLASSIFY_MODEL` or `IDP_TEXT_CLASSIFY_MODEL`. |
 | Move off Ollama | Rewrite `ai/llm.py`; nothing else knows about the provider. |
-| Measure accuracy | `scripts/eval.py` against SROIE, CORD or your own labelled folder. |
+| Measure accuracy | `evals/eval.py` against SROIE, CORD or your own labelled folder. |
 
 ## Known limits
 
@@ -126,5 +126,5 @@ flowchart LR
 - A worker crash can strand a job at `running`; there is no lease or heartbeat.
 - No bounding boxes: a value is not tied to where it appeared on the page.
 - Field confidence still starts from the verifier's own report, a weak signal, and
-  is only capped by the two warning signs. `scripts/eval.py` shows how well each
+  is only capped by the two warning signs. `evals/eval.py` shows how well each
   sign separates right values from wrong ones.

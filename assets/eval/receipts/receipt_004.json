@@ -1,0 +1,12 @@
+{
+  "merchant_name": "Corner Cafe",
+  "transaction_date": "2024-06-20",
+  "transaction_time": "21:58",
+  "currency": "INR",
+  "subtotal": 41.34,
+  "tax_amount": 2.07,
+  "total_amount": 47.54,
+  "payment_method": "Cash",
+  "items": 1,
+  "tip_amount": 4.13
+}

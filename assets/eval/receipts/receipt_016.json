@@ -1,0 +1,11 @@
+{
+  "merchant_name": "Blue Lantern Diner",
+  "transaction_date": "2024-09-10",
+  "transaction_time": "10:04",
+  "currency": "INR",
+  "subtotal": 18.36,
+  "tax_amount": 0.92,
+  "total_amount": 19.28,
+  "payment_method": "UPI",
+  "items": 1
+}

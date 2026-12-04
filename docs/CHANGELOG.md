@@ -10,7 +10,7 @@ Dates are commit dates. Newest first.
   (`verifier_overruled`) or its value is in none of the page text (`not_on_page`,
   new `ai/ground.py`). Results carry `confidence_signals`; the review queue says
   why a field was flagged.
-- `scripts/eval.py` prints how often a field is wrong when each signal fires
+- `evals/eval.py` prints how often a field is wrong when each signal fires
   versus when none does.
 
 ### Changed
@@ -38,7 +38,7 @@ Dates are commit dates. Newest first.
 ## 2026-11-12
 
 ### Added
-- `scripts/eval.py`: scores the pipeline against labelled documents (SROIE-style
+- `evals/eval.py`: scores the pipeline against labelled documents (SROIE-style
   folders, CORD v2, or your own). Reports exact match per field before and after
   verification, how many fields the verifier fixed or broke, and how often wrong
   and correct documents were flagged for review.

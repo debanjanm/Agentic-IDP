@@ -39,7 +39,8 @@ extraction, or the value appearing nowhere in the page text (see
 backend/app/   API, worker, database, entity resolution, review (package `app`)
 ai/            document pipeline: OCR, classify, extract, verify, validate, schemas (package `ai`)
 frontend/      Streamlit UI (ui.py, .streamlit/ theme)
-scripts/       backend.sh, frontend.sh, eval.py
+scripts/       backend.sh, frontend.sh
+evals/         eval.py (scoring), make_eval_set.py (synthetic labelled documents)
 docs/          architecture, solution flow, changelog
 tests/         test_pipeline.py
 assets/        sample documents + labels (assets/samples)
@@ -202,17 +203,39 @@ Offline tests always run. The end-to-end test builds a synthetic invoice PDF,
 runs the real pipeline, and asserts the invoice number and total come back exact.
 It skips with a clear message when Ollama isn't up.
 
+### Hosted models (OpenRouter)
+
+Ollama is the default. To use OpenRouter instead, for example to run the eval on a machine without a GPU:
+
+```bash
+export IDP_LLM_BACKEND=openrouter OPENROUTER_API_KEY=sk-or-...
+# optional: IDP_CLASSIFY_MODEL / IDP_EXTRACT_MODEL / IDP_TEXT_CLASSIFY_MODEL
+```
+
+Defaults are `qwen/qwen3-vl-8b-instruct` (vision) and `qwen/qwen3-8b` (text). Pick models that support
+structured outputs; requests set `require_parameters`, so an unsupported model fails loudly instead of
+returning unconstrained text. Documents are sent to OpenRouter and its providers, so this breaks the
+"nothing leaves the machine" property of the default setup.
+
 ### Accuracy on public data
 
-`scripts/eval.py` scores the pipeline against labelled documents: exact-match per field
+`evals/eval.py` scores the pipeline against labelled documents: exact-match per field
 before and after the verify pass, how often a wrong document was flagged for
 review, and how often a correct one was flagged anyway.
 
 ```bash
-.venv/backend/bin/python scripts/eval.py path/to/sroie_entities -n 20   # images + X.txt labels
+.venv/backend/bin/python evals/eval.py path/to/sroie_entities -n 20   # images + X.txt labels
 .venv/backend/bin/pip install datasets pillow                   # once, for CORD
-.venv/backend/bin/python scripts/eval.py --cord 20 --known-type
-.venv/backend/bin/python scripts/eval.py assets/samples --doc-type invoice --known-type   # 1 sample, ~1 min
+.venv/backend/bin/python evals/eval.py --cord 20 --known-type
+.venv/backend/bin/python evals/eval.py assets/samples --doc-type invoice --known-type   # 1 sample, ~1 min
+```
+
+A generated set of synthetic labelled documents (varied layouts, currencies, date formats and
+distractor numbers) lives in `assets/eval/`; rebuild it with `python evals/make_eval_set.py`.
+
+```bash
+.venv/backend/bin/python evals/eval.py assets/eval/invoices --doc-type invoice --known-type -n 20
+.venv/backend/bin/python evals/eval.py assets/eval/receipts --doc-type receipt --known-type -n 20
 ```
 
 SROIE maps to `merchant_name`, `transaction_date`, `total_amount`; CORD to
@@ -234,7 +257,7 @@ field at 0.4, below the 0.6 review threshold, so it always goes to the review qu
   the page has no text, the value is null, or a string is under 4 characters.
 
 The job result lists them as `confidence_signals`, and the review queue says why
-a field was flagged. `scripts/eval.py` prints how often a field is wrong when each
+a field was flagged. `evals/eval.py` prints how often a field is wrong when each
 sign fires versus when none does, which is how to judge whether a sign is worth
 its review load.
 

@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2023-9561",
+  "invoice_date": "2024-03-04",
+  "due_date": "2024-04-18",
+  "vendor_name": "Northwind Supplies Ltd",
+  "customer_name": "Evergreen Schools",
+  "currency": "INR",
+  "subtotal": 224.88,
+  "tax_amount": 11.24,
+  "total_amount": 236.12
+}

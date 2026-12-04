@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2024-1158",
+  "invoice_date": "2025-05-30",
+  "due_date": "2025-07-14",
+  "vendor_name": "Tidewater Foods Co",
+  "customer_name": "Cobalt Retail Pvt Ltd",
+  "currency": "EUR",
+  "subtotal": 10217.51,
+  "tax_amount": 0.0,
+  "total_amount": 10217.51
+}

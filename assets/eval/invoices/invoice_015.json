@@ -1,0 +1,11 @@
+{
+  "invoice_number": "SI-2025-9038",
+  "invoice_date": "2024-07-13",
+  "due_date": "2024-08-27",
+  "vendor_name": "Northwind Supplies Ltd",
+  "customer_name": "Alder Holdings",
+  "currency": "USD",
+  "subtotal": 3995.73,
+  "tax_amount": 199.79,
+  "total_amount": 4195.52
+}

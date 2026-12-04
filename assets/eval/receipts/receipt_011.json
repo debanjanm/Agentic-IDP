@@ -1,0 +1,11 @@
+{
+  "merchant_name": "Saffron House",
+  "transaction_date": "2024-05-29",
+  "transaction_time": "08:11",
+  "currency": "USD",
+  "subtotal": 14.66,
+  "tax_amount": 0.0,
+  "total_amount": 14.66,
+  "payment_method": "Visa",
+  "items": 1
+}
