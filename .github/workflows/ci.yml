@@ -13,7 +13,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
       # PaddleOCR/PaddlePaddle are skipped here: they are heavy and only the
       # image-OCR half of one test needs them (it skips itself without them).
       # End-to-end tests skip themselves when Ollama is not reachable.
