@@ -5,6 +5,18 @@ Dates are commit dates. Newest first.
 ## Unreleased
 
 ### Added
+- `evals/calibration.py`: reliability diagram, ECE, Brier score and a review-threshold curve for
+  the verifier's own confidence vs the evidence-capped confidence. Pipeline results now also carry
+  `raw_field_confidence` (before the cap); `eval.py` saves both per scored field.
+- `evals/compare_models.py`: runs `eval.py` per model setup (local Ollama, OpenRouter, any
+  `--config`) and tabulates accuracy, review behaviour, ECE, p50/p95 seconds, tokens and USD per
+  1,000 documents, with an accuracy-vs-cost plot.
+- `ai/usage.py`: per-call metering of tokens, seconds and cost for both backends; OpenRouter
+  requests ask for usage accounting. `eval.py` records seconds and usage per document.
+
+### Fixed
+- `tests/test_pipeline.py` imported `eval.py` from `scripts/` after it moved to `evals/`.
+- CI installs `pydantic-settings` (needed since config moved to pydantic-settings) and matplotlib.
 - Evidence-based confidence signals. A field is capped at 0.4 (below the 0.6
   review threshold) when the verifier overruled the first extraction
   (`verifier_overruled`) or its value is in none of the page text (`not_on_page`,

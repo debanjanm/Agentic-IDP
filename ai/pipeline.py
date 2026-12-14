@@ -95,6 +95,7 @@ def run_pages(pages, doc_type=None, schema=None, cls=None, on_step=None) -> dict
     fields, confidence, vtrace = verify(pages, schema, extracted)
     trace.extend(vtrace)
     signals = _signals(pages, extracted, fields, confidence)
+    raw_confidence = dict(confidence)  # the verifier's own claim, before evidence caps it (for calibration)
     for name in signals:
         confidence[name] = min(confidence[name], SIGNAL_CAP)
     if signals:
@@ -111,6 +112,7 @@ def run_pages(pages, doc_type=None, schema=None, cls=None, on_step=None) -> dict
         "language": cls.get("language"),
         "fields": fields,
         "field_confidence": confidence,
+        "raw_field_confidence": raw_confidence,
         "needs_review": bool(low) or bool(checks["failed"]) or cls["confidence"] < CLASSIFY_MIN_CONFIDENCE,
         "low_confidence_fields": low,
         "confidence_signals": signals,
