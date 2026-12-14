@@ -1,0 +1,6 @@
+# Extra packages for the notebooks. The pipeline's own dependencies are listed in scripts/backend.sh.
+pymupdf==1.26.7
+jsonschema
+httpx
+pandas
+jupyterlab
