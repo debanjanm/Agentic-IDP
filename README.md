@@ -42,6 +42,8 @@ backend/app/   API, worker, database, entity resolution, review (package `app`)
 ai/            document pipeline: OCR, classify, extract, verify, validate, schemas (package `ai`)
 frontend/      Streamlit UI (ui.py, .streamlit/ theme)
 scripts/       backend.sh, frontend.sh, eval.py
+examples/      CLI one-shots: read pages, check a sample, run the pipeline (examples/README.md)
+nbs/           notebooks to explore ai/ without the UI (nbs/README.md)
 docs/          architecture, solution flow, changelog
 tests/         test_pipeline.py
 assets/        sample documents + labels (assets/samples)
