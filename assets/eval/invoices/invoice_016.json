@@ -1,0 +1,11 @@
+{
+  "invoice_number": "BL-2023-0917",
+  "invoice_date": "2024-03-27",
+  "due_date": "2024-05-11",
+  "vendor_name": "Harbor & Pine Logistics",
+  "customer_name": "Cobalt Retail Pvt Ltd",
+  "currency": "USD",
+  "subtotal": 8089.33,
+  "tax_amount": 0.0,
+  "total_amount": 8089.33
+}

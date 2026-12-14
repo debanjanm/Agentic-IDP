@@ -1,0 +1,12 @@
+{
+  "merchant_name": "Fig & Olive",
+  "transaction_date": "2025-03-14",
+  "transaction_time": "19:41",
+  "currency": "EUR",
+  "subtotal": 135.17,
+  "tax_amount": 10.81,
+  "total_amount": 159.5,
+  "payment_method": "Mastercard",
+  "items": 7,
+  "tip_amount": 13.52
+}

@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2025-9368",
+  "invoice_date": "2024-07-11",
+  "due_date": "2024-08-10",
+  "vendor_name": "Brightpath Training",
+  "customer_name": "Birchwood Clinic",
+  "currency": "GBP",
+  "subtotal": 8154.44,
+  "tax_amount": 1467.8,
+  "total_amount": 9622.24
+}

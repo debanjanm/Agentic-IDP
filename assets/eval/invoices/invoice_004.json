@@ -1,0 +1,11 @@
+{
+  "invoice_number": "BL-2024-9012",
+  "invoice_date": "2024-10-11",
+  "due_date": "2024-10-25",
+  "vendor_name": "Harbor & Pine Logistics",
+  "customer_name": "Birchwood Clinic",
+  "currency": "INR",
+  "subtotal": 7955.06,
+  "tax_amount": 1431.91,
+  "total_amount": 9386.97
+}

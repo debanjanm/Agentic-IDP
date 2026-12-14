@@ -2,14 +2,30 @@
 
 import html
 import json
-import os
 import time
+from pathlib import Path
 
 import pandas as pd
 import requests
 import streamlit as st
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-API = os.environ.get("IDP_API", "http://localhost:8000")
+# ── Settings ─────────────────────────────────────────────────────────────────
+# Defined here, not in ai/config.py: the UI only talks HTTP and runs in a venv
+# without the backend's dependencies or the ai package on its path.
+
+
+class UISettings(BaseSettings):
+    """UI settings read from the environment or the repo-root ``.env``."""
+
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).resolve().parent.parent / ".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+    idp_api: str = "http://localhost:8000"
+
+
+API = UISettings().idp_api
 POLL_SECONDS = 2
 POLL_TIMEOUT = 900
 

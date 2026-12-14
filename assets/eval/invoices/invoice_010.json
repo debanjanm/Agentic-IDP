@@ -1,0 +1,11 @@
+{
+  "invoice_number": "SI-2025-0316",
+  "invoice_date": "2025-03-26",
+  "due_date": "2025-04-09",
+  "vendor_name": "Brightpath Training",
+  "customer_name": "Birchwood Clinic",
+  "currency": "EUR",
+  "subtotal": 2860.2,
+  "tax_amount": 0.0,
+  "total_amount": 2860.2
+}

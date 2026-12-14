@@ -1,0 +1,11 @@
+{
+  "invoice_number": "SI-2023-1196",
+  "invoice_date": "2025-07-02",
+  "due_date": "2025-07-16",
+  "vendor_name": "Lumen Print Works",
+  "customer_name": "Delta Mobility",
+  "currency": "GBP",
+  "subtotal": 79.24,
+  "tax_amount": 14.26,
+  "total_amount": 93.5
+}

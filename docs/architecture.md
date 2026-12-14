@@ -89,7 +89,8 @@ directly. Entity resolution is in the backend for the same reason.
 | `backend/app/resolve.py` | Matches extracted entities to golden records. |
 | `backend/app/review.py` | Applies reviewer corrections, unmerges entities, computes quality stats. |
 | `frontend/ui.py` | Streamlit UI with the neobrutalist theme in `frontend/.streamlit/`. |
-| `scripts/` | `backend.sh`, `frontend.sh`, `eval.py`. |
+| `scripts/` | `backend.sh`, `frontend.sh`. |
+| `evals/` | `eval.py`, `make_eval_set.py`. |
 | `tests/test_pipeline.py` | Offline tests plus live tests that skip when Ollama is down. |
 
 ## Data model

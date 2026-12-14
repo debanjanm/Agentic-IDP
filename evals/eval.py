@@ -1,8 +1,8 @@
 """Score the pipeline against labelled documents.
 
-    .venv/backend/bin/python scripts/eval.py DIR -n 20   # your own labelled folder / SROIE
-    .venv/backend/bin/python scripts/eval.py --cord 20   # CORD v2 receipts from HuggingFace
-    .venv/backend/bin/python scripts/eval.py assets/samples --doc-type invoice --known-type
+    .venv/backend/bin/python evals/eval.py DIR -n 20   # your own labelled folder / SROIE
+    .venv/backend/bin/python evals/eval.py --cord 20   # CORD v2 receipts from HuggingFace
+    .venv/backend/bin/python evals/eval.py assets/samples --doc-type invoice --known-type
 
 DIR holds documents (pdf/png/jpg/tif) each next to a label file of the same name,
 `X.json` or `X.txt`, containing a JSON object. Keys are our schema's field names;

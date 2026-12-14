@@ -1,0 +1,12 @@
+{
+  "merchant_name": "The Daily Loaf",
+  "transaction_date": "2025-05-16",
+  "transaction_time": "18:08",
+  "currency": "EUR",
+  "subtotal": 70.63,
+  "tax_amount": 0.0,
+  "total_amount": 77.69,
+  "payment_method": "Mastercard",
+  "items": 6,
+  "tip_amount": 7.06
+}

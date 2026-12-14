@@ -1,0 +1,11 @@
+{
+  "merchant_name": "The Daily Loaf",
+  "transaction_date": "2025-05-31",
+  "transaction_time": "22:39",
+  "currency": "GBP",
+  "subtotal": 14.1,
+  "tax_amount": 0.71,
+  "total_amount": 14.81,
+  "payment_method": "Visa",
+  "items": 2
+}

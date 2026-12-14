@@ -1,0 +1,12 @@
+{
+  "merchant_name": "Quick Mart 24",
+  "transaction_date": "2024-10-12",
+  "transaction_time": "20:23",
+  "currency": "GBP",
+  "subtotal": 85.5,
+  "tax_amount": 0.0,
+  "total_amount": 94.05,
+  "payment_method": "Mastercard",
+  "items": 6,
+  "tip_amount": 8.55
+}

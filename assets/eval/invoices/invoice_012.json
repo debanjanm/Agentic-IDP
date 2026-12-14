@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2025-7080",
+  "invoice_date": "2025-06-11",
+  "due_date": "2025-07-11",
+  "vendor_name": "Lumen Print Works",
+  "customer_name": "Birchwood Clinic",
+  "currency": "INR",
+  "subtotal": 9677.35,
+  "tax_amount": 0.0,
+  "total_amount": 9677.35
+}

@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2023-9689",
+  "invoice_date": "2025-04-21",
+  "due_date": "2025-06-05",
+  "vendor_name": "Lumen Print Works",
+  "customer_name": "Birchwood Clinic",
+  "currency": "EUR",
+  "subtotal": 7958.99,
+  "tax_amount": 795.9,
+  "total_amount": 8754.89
+}

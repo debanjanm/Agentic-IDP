@@ -1,0 +1,11 @@
+{
+  "invoice_number": "BL-2023-1811",
+  "invoice_date": "2024-12-14",
+  "due_date": "2025-01-28",
+  "vendor_name": "Harbor & Pine Logistics",
+  "customer_name": "Birchwood Clinic",
+  "currency": "EUR",
+  "subtotal": 683.65,
+  "tax_amount": 34.18,
+  "total_amount": 717.83
+}

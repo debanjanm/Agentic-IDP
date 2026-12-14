@@ -1,0 +1,11 @@
+{
+  "merchant_name": "Quick Mart 24",
+  "transaction_date": "2025-04-02",
+  "transaction_time": "16:17",
+  "currency": "INR",
+  "subtotal": 42.98,
+  "tax_amount": 3.44,
+  "total_amount": 46.42,
+  "payment_method": "Mastercard",
+  "items": 2
+}

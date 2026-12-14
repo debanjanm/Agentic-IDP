@@ -1,0 +1,11 @@
+{
+  "invoice_number": "INV-2024-7747",
+  "invoice_date": "2024-09-22",
+  "due_date": "2024-10-06",
+  "vendor_name": "Maple Ridge Hardware",
+  "customer_name": "Alder Holdings",
+  "currency": "INR",
+  "subtotal": 7912.92,
+  "tax_amount": 1424.33,
+  "total_amount": 9337.25
+}
