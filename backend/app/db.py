@@ -1,14 +1,14 @@
 """Job storage: stdlib sqlite3, no ORM."""
 
 import json
-import os
 import sqlite3
 import threading
 import uuid
 from datetime import datetime, timezone
-from pathlib import Path
 
-DATA_DIR = Path(os.environ.get("IDP_DATA_DIR", Path(__file__).resolve().parents[2] / "data"))
+from ai.config import get_settings
+
+DATA_DIR = get_settings().idp_data_dir
 UPLOAD_DIR = DATA_DIR / "uploads"
 DB_PATH = DATA_DIR / "idp.db"
 

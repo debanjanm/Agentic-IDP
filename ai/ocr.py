@@ -5,11 +5,12 @@ Loading the models takes a few seconds - lazy singleton, built once per
 process on first use, not per page.
 """
 
-import os
 import tempfile
 import threading
 
-OCR_LANG = os.environ.get("IDP_OCR_LANG", "en")
+from ai.config import get_settings
+
+OCR_LANG = get_settings().idp_ocr_lang
 
 _engine = None
 _lock = threading.Lock()
