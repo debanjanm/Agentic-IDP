@@ -1,5 +1,7 @@
 # Agentic IDP
 
+[![CI](https://github.com/debanjanm/Agentic-IDP/actions/workflows/ci.yml/badge.svg)](https://github.com/debanjanm/Agentic-IDP/actions/workflows/ci.yml)
+
 Give it a document — PDF or image — and it classifies the document, then extracts
 entities against a JSON Schema. Everything runs locally on Ollama; no document
 ever leaves the machine.
