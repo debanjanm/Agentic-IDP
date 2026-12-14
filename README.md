@@ -42,7 +42,8 @@ backend/app/   API, worker, database, entity resolution, review (package `app`)
 ai/            document pipeline: OCR, classify, extract, verify, validate, schemas (package `ai`)
 frontend/      Streamlit UI (ui.py, .streamlit/ theme)
 scripts/       backend.sh, frontend.sh
-evals/         eval.py (scoring), make_eval_set.py (synthetic labelled documents)
+evals/         eval.py (scoring), calibration.py (confidence), compare_models.py (model matrix),
+               make_eval_set.py (synthetic labelled documents)
 docs/          architecture, solution flow, changelog
 tests/         test_pipeline.py
 assets/        sample documents + labels (assets/samples)
@@ -265,6 +266,52 @@ The job result lists them as `confidence_signals`, and the review queue says why
 a field was flagged. `evals/eval.py` prints how often a field is wrong when each
 sign fires versus when none does, which is how to judge whether a sign is worth
 its review load.
+
+### Is the confidence calibrated?
+
+A confidence is only useful if 0.9 means right about 90% of the time. `evals/calibration.py`
+checks that on any `eval.py` results, for the verifier's own number and for the capped one the
+pipeline actually uses:
+
+```bash
+.venv/backend/bin/pip install matplotlib                              # once, for the plots
+.venv/backend/bin/python evals/calibration.py artifacts/eval-*.json   # -> artifacts/calibration/
+```
+
+- **Reliability diagram** (`reliability.png`): fields bucketed by confidence against the share
+  actually right; the diagonal is perfect calibration.
+- **ECE and Brier score**: one number each for how far confidence is from reality (lower is better).
+- **Threshold curve** (`threshold.png`): for each review threshold, the share of fields sent to
+  review, the share of wrong fields caught, and the error rate of what is auto-accepted. This is
+  the evidence for (or against) the 0.6 threshold.
+- `calibration.md`: the raw-vs-capped table to paste here.
+
+Results: not run yet. Paste `artifacts/calibration/calibration.md` and the two plots here with the
+date and model.
+
+### Which model? Local vs hosted
+
+`evals/compare_models.py` runs `eval.py` once per model setup on the same documents and puts
+accuracy, review behaviour, calibration, latency, tokens and cost side by side. Every LLM call is
+metered (`ai/usage.py`): tokens and seconds from both backends, and the USD OpenRouter actually
+billed (`usage.cost`). Local Ollama has no API cost; its price shows up as seconds per document.
+
+```bash
+export OPENROUTER_API_KEY=sk-or-...
+.venv/backend/bin/python evals/compare_models.py assets/eval/invoices --doc-type invoice --known-type -n 20
+# custom setups (NAME=BACKEND,VISION_MODEL[,TEXT_MODEL]), repeatable:
+.venv/backend/bin/python evals/compare_models.py assets/eval/receipts --doc-type receipt --known-type \
+    --config "local=ollama,qwen2.5vl:3b,qwen3:4b" \
+    --config "or-qwen8b=openrouter,qwen/qwen3-vl-8b-instruct,qwen/qwen3-8b"
+```
+
+Columns: field accuracy after (and before) verify, documents fully right, wrong documents flagged
+for review, right documents flagged anyway, ECE, p50/p95 seconds per document, tokens per document
+and USD per 1,000 documents. Writes `artifacts/compare-<time>/summary.md` (paste-ready) and
+`accuracy_vs_cost.png`. `--reuse` re-scores existing result files without re-running models.
+
+Results: not run yet. Hosted setups send documents to OpenRouter's providers, so use the synthetic
+or public sets for this, not private documents.
 
 ## Review and quality
 

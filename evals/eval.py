@@ -32,7 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "backend")]
 
-from ai import llm, pipeline, registry  # noqa: E402
+from ai import llm, pipeline, registry, usage  # noqa: E402
 from ai.doc import SUPPORTED_EXTS  # noqa: E402
 
 SROIE_KEYS = {"company": "merchant_name", "date": "transaction_date", "total": "total_amount"}
@@ -105,7 +105,11 @@ def score_case(truth, result, expected_type=None) -> dict:
     extracted = next((t["fields"] for t in result["trace"] if t["step"] == "extract"), {})
     rows = {f: (same(f, schema, t, extracted.get(f)), same(f, schema, t, result["fields"].get(f)))
             for f, t in truth.items()}
-    return {"rows": rows, "signals": result.get("confidence_signals", {}), "flagged": result["needs_review"],
+    # (verifier's own confidence, confidence after evidence caps) per scored field, for calibration.py
+    raw, capped = result.get("raw_field_confidence", {}), result.get("field_confidence", {})
+    conf = {f: [raw.get(f), capped.get(f)] for f in truth if f in capped}
+    return {"rows": rows, "confidence": conf,
+            "signals": result.get("confidence_signals", {}), "flagged": result["needs_review"],
             "rules_failed": bool(result["validation"]["failed"]),
             "type_ok": None if expected_type is None else result["doc_type"] == expected_type}
 
@@ -178,11 +182,13 @@ def main() -> None:
         results = []
         for i, (path, truth) in enumerate(cases, 1):
             t0 = time.time()
-            try:
-                res = pipeline.run(path, doc_type=args.doc_type if args.known_type else None)
-                row = score_case(truth, res, None if args.known_type else args.doc_type)
-            except Exception as e:  # one bad document must not lose the run so far
-                row = {"error": f"{type(e).__name__}: {e}"}
+            with usage.meter() as calls:
+                try:
+                    res = pipeline.run(path, doc_type=args.doc_type if args.known_type else None)
+                    row = score_case(truth, res, None if args.known_type else args.doc_type)
+                except Exception as e:  # one bad document must not lose the run so far
+                    row = {"error": f"{type(e).__name__}: {e}"}
+            row.update(seconds=round(time.time() - t0, 2), usage=usage.summarize(calls))
             results.append({"name": path.name, **row})
             hit = "ERROR" if "error" in row else f"{sum(a for _, a in row['rows'].values())}/{len(row['rows'])} right"
             print(f"[{i}/{len(cases)}] {path.name}: {hit} ({time.time() - t0:.0f}s)", flush=True)

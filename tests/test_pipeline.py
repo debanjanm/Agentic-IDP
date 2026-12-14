@@ -20,7 +20,7 @@ from pathlib import Path
 os.environ.setdefault("IDP_DATA_DIR", tempfile.mkdtemp(prefix="idp_test_"))
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "backend"), str(ROOT / "scripts")]  # ai, app, eval.py
+sys.path[:0] = [str(ROOT), str(ROOT / "backend"), str(ROOT / "evals")]  # ai, app, eval.py
 
 import fitz  # noqa: E402
 

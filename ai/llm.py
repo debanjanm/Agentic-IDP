@@ -12,9 +12,11 @@ is never picked silently.
 """
 
 import json
+import time
 
 import httpx
 
+from ai import usage
 from ai.config import get_settings
 
 # Read once at import: these are process-wide constants other modules import by name.
@@ -84,6 +86,7 @@ def _openrouter_body(prompt, schema, images, model, system):
         "temperature": 0,
         "reasoning": {"enabled": False},  # no thinking tokens: cost and latency, and we need plain JSON
         "provider": {"require_parameters": True},
+        "usage": {"include": True},  # per-request token counts and USD cost, for evals
     }
     if schema:
         body["response_format"] = {
@@ -100,6 +103,7 @@ def _post_openrouter(body):
     last = None
     for _ in range(2):
         try:
+            t0 = time.monotonic()
             r = httpx.post(f"{OPENROUTER_URL}/chat/completions", json=body, timeout=TIMEOUT,
                            headers={"Authorization": f"Bearer {key}", "X-Title": "Agentic IDP"})
             if r.status_code == 402:
@@ -110,6 +114,7 @@ def _post_openrouter(body):
             data = r.json()
             if "error" in data:
                 raise LLMError(f"OpenRouter error: {data['error']}")
+            usage.record(usage.from_openrouter(body.get("model", ""), data, time.monotonic() - t0))
             return data["choices"][0]["message"]["content"] or ""
         except (httpx.TimeoutException, httpx.ConnectError) as e:
             last = e
@@ -124,9 +129,12 @@ def _post(body):
     last = None
     for _ in range(2):  # one retry: cold model loads can blow the first timeout
         try:
+            t0 = time.monotonic()
             r = httpx.post(f"{HOST}/api/chat", json=body, timeout=TIMEOUT)
             r.raise_for_status()
-            return r.json()["message"]["content"]
+            data = r.json()
+            usage.record(usage.from_ollama(body.get("model", ""), data, time.monotonic() - t0))
+            return data["message"]["content"]
         except (httpx.TimeoutException, httpx.ConnectError) as e:
             last = e
     raise LLMError(f"Ollama unreachable or too slow at {HOST}: {last}")
