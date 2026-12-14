@@ -193,6 +193,9 @@ hold the golden records and their provenance. A schema with no `x-entity` hints
 | `IDP_DATA_DIR` | `./data` |
 | `IDP_API` (UI only) | `http://localhost:8000` |
 
+All settings are typed (`ai/config.py`, pydantic-settings). Put them in a repo-root `.env`
+(see `.env.example`) or export them; real environment variables win over `.env`.
+
 ## Tests
 
 ```bash

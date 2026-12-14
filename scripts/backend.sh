@@ -17,7 +17,7 @@ PORT=${PORT:-8000}
 
 # Tested on Python 3.12. paddlepaddle is the fussy one about interpreter versions.
 DEPS=(
-  fastapi "uvicorn[standard]" python-multipart httpx jsonschema
+  fastapi "uvicorn[standard]" python-multipart httpx jsonschema pydantic-settings
   pymupdf==1.26.7 paddlepaddle==3.3.1 paddleocr==3.7.0
 )
 

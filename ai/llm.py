@@ -12,26 +12,23 @@ is never picked silently.
 """
 
 import json
-import os
 
 import httpx
 
-BACKEND = os.environ.get("IDP_LLM_BACKEND", "ollama").lower()
-if BACKEND not in ("ollama", "openrouter"):
-    raise RuntimeError(f"IDP_LLM_BACKEND must be 'ollama' or 'openrouter', got {BACKEND!r}")
+from ai.config import get_settings
 
-HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-OPENROUTER_URL = os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
-
-_VISION_DEFAULT, _TEXT_DEFAULT = (
-    ("qwen/qwen3-vl-8b-instruct", "qwen/qwen3-8b") if BACKEND == "openrouter" else ("qwen2.5vl:3b", "qwen3:4b")
-)
-CLASSIFY_MODEL = os.environ.get("IDP_CLASSIFY_MODEL", _VISION_DEFAULT)
-EXTRACT_MODEL = os.environ.get("IDP_EXTRACT_MODEL", _VISION_DEFAULT)
+# Read once at import: these are process-wide constants other modules import by name.
+# An invalid IDP_LLM_BACKEND raises a pydantic ValidationError right here.
+_SETTINGS = get_settings()
+BACKEND = _SETTINGS.idp_llm_backend
+HOST = _SETTINGS.ollama_host
+OPENROUTER_URL = _SETTINGS.openrouter_base_url
+CLASSIFY_MODEL = _SETTINGS.idp_classify_model
+EXTRACT_MODEL = _SETTINGS.idp_extract_model
 # Text-only, no vision - used when a page already has real text (native PDF
 # layer or OCR), so classification skips a slow vision call entirely.
-TEXT_CLASSIFY_MODEL = os.environ.get("IDP_TEXT_CLASSIFY_MODEL", _TEXT_DEFAULT)
-TIMEOUT = float(os.environ.get("IDP_TIMEOUT", "600"))
+TEXT_CLASSIFY_MODEL = _SETTINGS.idp_text_classify_model
+TIMEOUT = _SETTINGS.idp_timeout
 
 
 class LLMError(RuntimeError):
@@ -97,7 +94,7 @@ def _openrouter_body(prompt, schema, images, model, system):
 
 
 def _post_openrouter(body):
-    key = os.environ.get("OPENROUTER_API_KEY")
+    key = get_settings().openrouter_key
     if not key:
         raise LLMError("OPENROUTER_API_KEY is not set")
     last = None
@@ -138,7 +135,7 @@ def _post(body):
 def available() -> tuple[bool, str]:
     """(reachable, detail) - used by the API health check and the test skip."""
     if BACKEND == "openrouter":  # no paid call just to check health
-        return (True, "ok") if os.environ.get("OPENROUTER_API_KEY") else (False, "OPENROUTER_API_KEY is not set")
+        return (True, "ok") if get_settings().openrouter_key else (False, "OPENROUTER_API_KEY is not set")
     try:
         tags = httpx.get(f"{HOST}/api/tags", timeout=5).json()
         names = {m["name"] for m in tags.get("models", [])}

@@ -15,7 +15,7 @@ PORT=${PORT:-8501}
 export IDP_API=${IDP_API:-http://localhost:8000}
 
 # ui.py calls st.image(use_column_width=...), which exists in this version.
-DEPS=("streamlit==1.37.1" requests pandas)
+DEPS=("streamlit==1.37.1" requests pandas pydantic-settings)
 
 PY=${PYTHON:-}
 if [ -z "$PY" ]; then
